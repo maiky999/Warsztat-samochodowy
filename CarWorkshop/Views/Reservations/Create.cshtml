@@ -1,0 +1,23 @@
+@model Reservation
+@{
+    ViewData["Title"] = "Nowa rezerwacja";
+}
+
+<h1 class="h3 mb-4">Nowa rezerwacja</h1>
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <form asp-action="Create" method="post" class="form-page">
+            <partial name="_ReservationForm" />
+            <button type="submit" class="btn btn-primary">Zarezerwuj</button>
+            <a class="btn btn-link" asp-action="Index">Anuluj</a>
+        </form>
+    </div>
+    <div class="col-lg-6 d-none d-lg-block">
+        <img src="~/img/4c.jpg" alt="Alfa Romeo 4C" class="side-photo" />
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,15 @@
+@model Reservation
+@{
+    var returnUrl = Context.Request.Path + Context.Request.QueryString;
+}
+
+<div class="d-flex gap-1 justify-content-end">
+    <form asp-action="Approve" asp-route-id="@Model.Id" method="post">
+        <input type="hidden" name="returnUrl" value="@returnUrl" />
+        <button type="submit" class="btn btn-sm btn-success">Zatwierdź</button>
+    </form>
+    <form asp-action="Reject" asp-route-id="@Model.Id" method="post" data-confirm="Odrzucić rezerwację @Model.PlateNumber?">
+        <input type="hidden" name="returnUrl" value="@returnUrl" />
+        <button type="submit" class="btn btn-sm btn-outline-danger">Odrzuć</button>
+    </form>
+</div>

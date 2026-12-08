@@ -1,0 +1,17 @@
+@model Service
+@{
+    ViewData["Title"] = "Nowa usługa";
+}
+
+<div class="form-page">
+    <h1 class="h3 mb-4">Nowa usługa</h1>
+    <form asp-action="Create" method="post">
+        <partial name="_ServiceForm" />
+        <button type="submit" class="btn btn-primary">Zapisz</button>
+        <a class="btn btn-link" asp-action="Index">Anuluj</a>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

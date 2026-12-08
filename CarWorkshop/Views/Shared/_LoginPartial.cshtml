@@ -1,0 +1,16 @@
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <div class="d-flex align-items-center gap-3">
+        <span class="navbar-text">@User.Identity.Name</span>
+        <form asp-controller="Account" asp-action="Logout" method="post">
+            <button type="submit" class="btn btn-sm btn-outline-light">Wyloguj</button>
+        </form>
+    </div>
+}
+else
+{
+    <div class="d-flex gap-2">
+        <a class="btn btn-sm btn-outline-light" asp-controller="Account" asp-action="Login">Zaloguj</a>
+        <a class="btn btn-sm btn-light" asp-controller="Account" asp-action="Register">Załóż konto</a>
+    </div>
+}

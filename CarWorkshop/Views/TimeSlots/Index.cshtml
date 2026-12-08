@@ -1,0 +1,77 @@
+@model SlotWeekViewModel
+@{
+    ViewData["Title"] = "Terminy";
+    var now = DateTime.Now;
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+    <h1 class="h3 mb-0">Terminy</h1>
+    <div class="d-flex align-items-center gap-2">
+        <a class="btn btn-outline-primary" asp-action="Index" asp-route-week="@Model.WeekStart.AddDays(-7).ToString("yyyy-MM-dd")" aria-label="Poprzedni tydzień">&lsaquo;</a>
+        <span class="week-label">@Model.Days.First().ToString("d MMMM") – @Model.Days.Last().ToString("d MMMM yyyy")</span>
+        <a class="btn btn-outline-primary" asp-action="Index" asp-route-week="@Model.WeekStart.AddDays(7).ToString("yyyy-MM-dd")" aria-label="Następny tydzień">&rsaquo;</a>
+        <a class="btn btn-link" asp-action="Index">Bieżący tydzień</a>
+    </div>
+    <a class="btn btn-primary" asp-action="Create">Dodaj terminy</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-bordered week-grid">
+        <thead>
+            <tr>
+                <th class="hour-col"></th>
+                @foreach (var day in Model.Days)
+                {
+                    <th class="text-center @(day == DateTime.Today ? "today" : "")">
+                        @day.ToString("dddd")
+                        <div class="small fw-normal">@day.ToString("d.MM")</div>
+                    </th>
+                }
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var hour in Model.Hours)
+            {
+                <tr>
+                    <th class="hour-col">@hour:00</th>
+                    @foreach (var day in Model.Days)
+                    {
+                        var start = day.AddHours(hour);
+                        var slot = Model.Find(start);
+                        var reservation = slot?.Reservations.FirstOrDefault(r => r.IsActive);
+                        <td class="@(start < now ? "past" : "")">
+                            @if (reservation != null)
+                            {
+                                <div class="slot slot-taken" title="@reservation.Car, @reservation.PlateNumber">
+                                    <div class="fw-semibold text-truncate">@reservation.Service!.Name</div>
+                                    <div class="small text-truncate">@reservation.User!.Email</div>
+                                </div>
+                            }
+                            else if (slot != null)
+                            {
+                                <div class="slot slot-free">
+                                    <span>wolny</span>
+                                    @if (slot.Reservations.Count == 0 && start > now)
+                                    {
+                                        <form asp-action="Delete" asp-route-id="@slot.Id" method="post"
+                                              data-confirm="Usunąć termin @start.ToString("dd.MM, HH:mm")?">
+                                            <button type="submit" class="btn btn-sm btn-link text-danger p-0">usuń</button>
+                                        </form>
+                                    }
+                                </div>
+                            }
+                            else if (start > now)
+                            {
+                                <form asp-action="AddSlot" asp-route-start="@start.ToString("s")" method="post">
+                                    <button type="submit" class="slot slot-add" title="Dodaj termin @start.ToString("dd.MM, HH:mm")">+</button>
+                                </form>
+                            }
+                        </td>
+                    }
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<p class="small text-muted">Puste pole z „+” dodaje termin o tej godzinie.</p>

@@ -1,0 +1,60 @@
+@model List<Service>
+@{
+    ViewData["Title"] = "Usługi";
+    var isAdmin = User.IsInRole("Admin");
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Usługi i ceny</h1>
+    @if (isAdmin)
+    {
+        <a class="btn btn-primary" asp-action="Create">Dodaj usługę</a>
+    }
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Usługa</th>
+                        <th>Czas</th>
+                        <th class="text-end">Cena</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var service in Model)
+                    {
+                        <tr>
+                            <td>
+                                <strong>@service.Name</strong>
+                                <div class="small text-muted">@service.Description</div>
+                            </td>
+                            <td class="text-nowrap">@service.DurationMinutes min</td>
+                            <td class="text-end text-nowrap">@service.Price zł</td>
+                            <td class="text-end text-nowrap">
+                                @if (isAdmin)
+                                {
+                                    <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@service.Id">Edytuj</a>
+                                    <form asp-action="Delete" asp-route-id="@service.Id" method="post" class="d-inline"
+                                          data-confirm="Usunąć usługę „@service.Name”?">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">Usuń</button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <a class="btn btn-sm btn-primary" asp-controller="Reservations" asp-action="Create" asp-route-serviceId="@service.Id">Zarezerwuj</a>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="col-lg-4 d-none d-lg-block">
+        <img src="~/img/giulia.jpg" alt="Alfa Romeo Giulia" class="side-photo" />
+    </div>
+</div>

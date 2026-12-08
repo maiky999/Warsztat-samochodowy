@@ -1,0 +1,16 @@
+﻿@{
+    ViewData["Title"] = "Strona główna";
+}
+
+<section class="hero mx-auto my-md-4 text-center overflow-hidden">
+    <div class="hero-photo"></div>
+    <div class="px-4 pb-4 px-md-5 pb-md-5">
+        <img src="~/img/alfa-romeo.png" alt="Alfa Romeo" class="hero-logo mb-3" />
+        <h1 class="h2 fw-bold">Umów wizytę w warsztacie online</h1>
+        <p class="mb-4">Wybierz usługę i wolny termin. Warsztat potwierdzi rezerwację, a jej status zobaczysz na swoim koncie.</p>
+        <div class="d-grid gap-2">
+            <a class="btn btn-light btn-lg" asp-controller="Reservations" asp-action="Create">Zarezerwuj termin</a>
+            <a class="btn btn-outline-light btn-lg" asp-controller="Services" asp-action="Index">Cennik</a>
+        </div>
+    </div>
+</section>

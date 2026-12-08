@@ -1,0 +1,64 @@
+@model List<Reservation>
+@{
+    ViewData["Title"] = "Moje rezerwacje";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Moje rezerwacje</h1>
+    <a class="btn btn-primary" asp-action="Create">Nowa rezerwacja</a>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        @if (Model.Count == 0)
+        {
+            <p class="text-muted">Nie masz jeszcze żadnych rezerwacji.</p>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Termin</th>
+                            <th>Usługa</th>
+                            <th>Samochód</th>
+                            <th>Status</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var reservation in Model)
+                        {
+                            <tr>
+                                <td class="text-nowrap">@reservation.TimeSlot!.Start.ToString("dd.MM.yyyy, HH:mm")</td>
+                                <td>
+                                    @reservation.Service!.Name
+                                    <div class="small text-muted">@reservation.Service.Price zł</div>
+                                </td>
+                                <td>
+                                    @reservation.Car
+                                    <div class="small text-muted">@reservation.PlateNumber</div>
+                                </td>
+                                <td><partial name="_StatusBadge" model="reservation.Status" /></td>
+                                <td class="text-end text-nowrap">
+                                    @if (reservation.CanBeChanged)
+                                    {
+                                        <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@reservation.Id">Zmień</a>
+                                        <form asp-action="Cancel" asp-route-id="@reservation.Id" method="post" class="d-inline"
+                                              data-confirm="Anulować rezerwację na @reservation.TimeSlot.Start.ToString("dd.MM, HH:mm")?">
+                                            <button type="submit" class="btn btn-sm btn-outline-danger">Anuluj</button>
+                                        </form>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+    <div class="col-lg-4 d-none d-lg-block">
+        <img src="~/img/mechanik.jpg" alt="Mechanik przy silniku" class="side-photo" />
+    </div>
+</div>

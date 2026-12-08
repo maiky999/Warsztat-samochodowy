@@ -1,0 +1,87 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Pulpit";
+}
+
+<h1 class="h3 mb-4">Pulpit</h1>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3">
+        <div class="card card-body">
+            <div class="stat-value">@Model.PendingCount</div>
+            <div class="text-muted small">czeka na decyzję</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card card-body">
+            <div class="stat-value">@Model.UpcomingApprovedCount</div>
+            <div class="text-muted small">zatwierdzone wizyty przed nami</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card card-body">
+            <div class="stat-value">@Model.FreeSlotsCount</div>
+            <div class="text-muted small">wolne terminy w ciągu 7 dni</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card card-body">
+            <div class="stat-value">@Model.AllCount</div>
+            <div class="text-muted small">wszystkie rezerwacje</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <h2 class="h5">Do zatwierdzenia</h2>
+        @if (Model.Pending.Count == 0)
+        {
+            <p class="text-muted">Brak rezerwacji czekających na decyzję.</p>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Termin</th>
+                            <th>Usługa</th>
+                            <th>Klient</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var reservation in Model.Pending)
+                        {
+                            <tr>
+                                <td class="text-nowrap">@reservation.TimeSlot!.Start.ToString("dd.MM, HH:mm")</td>
+                                <td>
+                                    @reservation.Service!.Name
+                                    <div class="small text-muted">@reservation.Car, @reservation.PlateNumber</div>
+                                </td>
+                                <td>
+                                    @reservation.User!.Email
+                                    <div class="small text-muted">@reservation.User.PhoneNumber</div>
+                                </td>
+                                <td><partial name="_DecisionButtons" model="reservation" /></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+    <div class="col-lg-4">
+        <h2 class="h5">Najczęściej wybierane usługi</h2>
+        <ul class="list-group">
+            @foreach (var service in Model.TopServices)
+            {
+                <li class="list-group-item d-flex justify-content-between">
+                    @service.Name
+                    <span class="fw-semibold">@service.Count</span>
+                </li>
+            }
+        </ul>
+    </div>
+</div>

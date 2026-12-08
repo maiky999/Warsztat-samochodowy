@@ -1,0 +1,11 @@
+@model ReservationStatus
+@{
+    var (text, css) = Model switch
+    {
+        ReservationStatus.Pending => ("Oczekuje", "text-bg-warning"),
+        ReservationStatus.Approved => ("Zatwierdzona", "text-bg-success"),
+        ReservationStatus.Rejected => ("Odrzucona", "text-bg-danger"),
+        _ => ("Anulowana", "text-bg-secondary")
+    };
+}
+<span class="badge @css">@text</span>

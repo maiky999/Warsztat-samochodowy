@@ -1,0 +1,35 @@
+@model SlotFormViewModel
+@{
+    ViewData["Title"] = "Nowe terminy";
+    var hours = Enumerable.Range(6, 15).Select(h => new SelectListItem($"{h}:00", h.ToString())).ToList();
+}
+
+<div class="form-page">
+    <h1 class="h3 mb-2">Nowe terminy</h1>
+    <p class="text-muted mb-4">Terminy zostaną dodane co godzinę w wybranym przedziale. Istniejące godziny są pomijane.</p>
+    <form asp-action="Create" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="mb-3">
+            <label asp-for="Date" class="form-label"></label>
+            <input asp-for="Date" class="form-control" min="@DateTime.Today.ToString("yyyy-MM-dd")" />
+            <span asp-validation-for="Date" class="text-danger small"></span>
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label asp-for="FromHour" class="form-label"></label>
+                <select asp-for="FromHour" asp-items="hours" class="form-select"></select>
+            </div>
+            <div class="col-6 mb-3">
+                <label asp-for="ToHour" class="form-label"></label>
+                <select asp-for="ToHour" asp-items="hours" class="form-select"></select>
+                <span asp-validation-for="ToHour" class="text-danger small"></span>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Dodaj</button>
+        <a class="btn btn-link" asp-action="Index">Anuluj</a>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,18 @@
+@model Reservation
+@{
+    ViewData["Title"] = "Zmiana rezerwacji";
+}
+
+<div class="form-page">
+    <h1 class="h3 mb-2">Zmiana rezerwacji</h1>
+    <p class="text-muted mb-4">Po zapisaniu rezerwacja ponownie trafi do potwierdzenia przez warsztat.</p>
+    <form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+        <partial name="_ReservationForm" />
+        <button type="submit" class="btn btn-primary">Zapisz zmiany</button>
+        <a class="btn btn-link" asp-action="Index">Anuluj</a>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
